@@ -196,10 +196,25 @@ aws dynamodb scan --table-name notifications
 
 ## Currently Learning
 
-- AWS Cloud Practitioner Certification
-- Docker and container orchestration
-- CI/CD pipelines with GitHub Actions
-- Infrastructure as Code with Terraform
+## GitHub Actions for AWS Deployments
+
+Automated CI/CD workflows that deploy directly to AWS resources.
+
+### Common Pattern for EC2 Deployment
+
+- Store SSH key and server details as encrypted repository secrets
+- Use `appleboy/ssh-action` for SSH-based deployments
+- Trigger on push to `main` branch
+- Run docker commands remotely on the target server
+
+### Key Lessons
+
+- Never commit `.pem` files or credentials to the repository
+- Use `${{ secrets.SECRET_NAME }}` syntax in workflow files
+- Test workflows with a dummy commit before relying on them for production
+- Set up branch protection to prevent accidental pushes to main
+
+**Used in:** [Task Manager DevOps](https://github.com/ahmadwaheed1290/task-manager-devops)
 
 ---
 
